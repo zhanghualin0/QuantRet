@@ -1,0 +1,36 @@
+# QuantRet, 1.7B Qwen3-like decoder (1,724,797,872 parameters).
+
+# Model
+vocab_size: 151936
+d_model: 2048
+n_layers: 28
+n_q_heads: 16
+n_kv_heads: 8
+head_dim: 128
+d_ff: 6144
+ctx_len: 2048
+rope_theta: 1000000.0
+residual_init: 0.05
+pre_down_retraction: true
+
+# Post-step matrix retraction: frob, spec or obl
+retraction: obl
+
+# Optimization. The global batch is 128 sequences:
+# micro_batch_size x gradient_accumulation x number of GPUs = 2 x 16 x 4.
+muon_lr: 0.01
+adam_lr: 0.001
+warmup_steps: 6580
+train_steps: 131592
+min_lr_factor: 0.1
+micro_batch_size: 2
+gradient_accumulation: 16
+precision: bf16
+
+# Data: FineWeb-Edu tokenized with the Qwen3 tokenizer (see README).
+# This budget needs prepare_data.py --total-tokens 40000000000.
+data_source: shuffle_buffer
+train_files: data/finewebedu_qwen3/train_*.bin
+val_files: data/finewebedu_qwen3/val_*.bin
+shuffle_buffer_size: 10000
+shuffle_seed: 42

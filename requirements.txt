@@ -1,0 +1,6 @@
+torch>=2.5
+numpy
+# prepare_data.py
+huggingface_hub
+pyarrow
+tokenizers>=0.23
